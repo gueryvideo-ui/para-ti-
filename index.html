@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín? ❤️</title>
+    <style>
+        body {
+            background-color: #ffe6f2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 5px solid #ffb3d9;
+        }
+
+        h1 {
+            color: #ff4d94;
+            font-size: 2.5rem;
+        }
+
+        .gif-container img {
+            width: 200px;
+            border-radius: 15px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #siBtn {
+            background-color: #ff4d94;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 148, 0.4);
+        }
+
+        #noBtn {
+            background-color: #cccccc;
+            color: white;
+            position: relative;
+        }
+
+        /* Estilo para el mensaje final */
+        #mensajeFinal {
+            display: none;
+            color: #ff1a75;
+            font-size: 2rem;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHY5eGZqZWp4eGZqZWp4eGZqZWp4eGZqZWp4eGZqZWp4eGZqJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/L4lvBpHFf8uK8q7oBf/giphy.gif" alt="Panda cute">
+        </div>
+        <h1>¿Quieres ser mi San Valentín? ✨💖</h1>
+        
+        <div class="buttons">
+            <button id="siBtn" onclick="aceptar()">¡SÍ!</button>
+            <button id="noBtn" onmouseover="moverBoton(this)" onclick="moverBoton(this)">No</button>
+        </div>
+    </div>
+
+    <div id="mensajeFinal">
+        <h1>¡SABÍA QUE DIRÍAS QUE SÍ! 😍🌹</h1>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZqZWp4eGZqZWp4eGZqZWp4eGZqZWp4eGZqZWp4eGZqJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/c76IJLufpNUMvULn59/giphy.gif" width="300">
+        <p>Te amo mucho ❤️</p>
+    </div>
+
+    <script>
+        let escalaSi = 1;
+        let intentosNo = 0;
+
+        function moverBoton(boton) {
+            // El botón NO se mueve a posiciones aleatorias
+            const x = Math.random() * (window.innerWidth - boton.offsetWidth);
+            const y = Math.random() * (window.innerHeight - boton.offsetHeight);
+            
+            boton.style.position = "absolute";
+            boton.style.left = x + "px";
+            boton.style.top = y + "px";
+
+            // El botón SÍ crece cada vez que se intenta tocar el NO
+            escalaSi += 0.4;
+            document.getElementById('siBtn').style.transform = `scale(${escalaSi})`;
+            
+            // Textos graciosos opcionales
+            intentosNo++;
+            if(intentosNo > 5) {
+                boton.innerText = "¿En serio? 🥺";
+            }
+            if(intentosNo > 10) {
+                boton.innerText = "Ya ríndete...";
+            }
+        }
+
+        function aceptar() {
+            document.getElementById('mainContainer').style.display = 'none';
+            document.getElementById('mensajeFinal').style.display = 'block';
+            confetti(); // Si quieres agregar confeti más adelante
+        }
+    </script>
+</body>
+</html>
